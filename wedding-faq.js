@@ -61,6 +61,20 @@
     "#mag-faq .mf-a a{color:#8a6d3b;text-decoration:underline}" +
     "@media (max-width:600px){#mag-faq .mf-title{font-size:24px}#mag-faq summary{font-size:16px}#mag-faq .mf-a{font-size:15px}}";
 
+
+  /* Showit canvases have fixed heights: grow the embed and every ancestor that is too short. */
+  function fit() {
+    var box = document.getElementById("mag-faq");
+    if (!box) return;
+    var bottom = box.getBoundingClientRect().bottom + 30;
+    var el = box.parentElement;
+    while (el && el !== document.body) {
+      var r = el.getBoundingClientRect();
+      if (r.bottom < bottom) { el.style.height = (bottom - r.top) + "px"; el.style.minHeight = (bottom - r.top) + "px"; el.style.overflow = "visible"; }
+      el = el.parentElement;
+    }
+  }
+
   function strip(html) { var d = document.createElement("div"); d.innerHTML = html; return d.textContent || ""; }
 
   function render() {
@@ -78,6 +92,9 @@
     box.innerHTML = html;
     var s = document.createElement("script"); s.type = "application/ld+json"; s.textContent = JSON.stringify(ld);
     document.head.appendChild(s);
+    box.addEventListener("toggle", function () { setTimeout(fit, 0); }, true);
+    window.addEventListener("resize", function () { setTimeout(fit, 50); });
+    setTimeout(fit, 0); setTimeout(fit, 600);
     return true;
   }
 

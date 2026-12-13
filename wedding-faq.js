@@ -84,7 +84,9 @@
     var box = document.getElementById("mag-faq");
     if (!box || box.getAttribute("data-done")) return !!box;
     box.setAttribute("data-done", "1");
-    var style = document.createElement("style"); style.textContent = CSS; document.head.appendChild(style);
+    var canvas = box.closest(".sb");
+    var extra = canvas && canvas.id ? '[id="' + canvas.id + '"]{display:block!important}' : "";
+    var style = document.createElement("style"); style.textContent = CSS + extra; document.head.appendChild(style);
     var html = '<h2 class="mf-title">Questions couples ask</h2><p class="mf-sub">Everything you want to know before your tour</p>';
     var ld = { "@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [] };
     FAQ.forEach(function (item) {

@@ -63,14 +63,17 @@
 
 
   /* Showit canvases have fixed heights: grow the embed and every ancestor that is too short. */
+  var grown = [];
   function fit() {
     var box = document.getElementById("mag-faq");
     if (!box) return;
+    grown.forEach(function (g) { g.style.height = ""; g.style.minHeight = ""; });
+    grown = [];
     var bottom = box.getBoundingClientRect().bottom + 30;
     var el = box.parentElement;
     while (el && el !== document.body) {
       var r = el.getBoundingClientRect();
-      if (r.bottom < bottom) { el.style.height = (bottom - r.top) + "px"; el.style.minHeight = (bottom - r.top) + "px"; el.style.overflow = "visible"; }
+      if (r.bottom < bottom) { el.style.height = (bottom - r.top) + "px"; el.style.minHeight = (bottom - r.top) + "px"; el.style.overflow = "visible"; grown.push(el); }
       el = el.parentElement;
     }
   }
